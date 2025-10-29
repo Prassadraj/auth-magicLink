@@ -11,6 +11,8 @@ const transportor = nodemailer.createTransport({
 });
 
 export const auth = betterAuth({
+  secret: process.env.BETTER_AUTH_SECRET!,
+  baseURL: process.env.NEXT_PUBLIC_APP_URL!,
   plugins: [
     magicLink({
       sendMagicLink: async ({ email, token, url }, request) => {
